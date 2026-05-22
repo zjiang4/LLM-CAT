@@ -1,0 +1,26 @@
+请修复 sem-workflow skill 中的以下 critical bugs:
+
+Bug #1: interpret_fit() - DataFrame 提取错误
+- 位置: agent.py, interpret_fit() 第 340-343 行
+- 问题: stats.get(key) 返回 Series，导致与 float 比较时 ValueError
+- 修复: 添加 _extract_scalar() 辅助函数正确提取标量值
+
+Bug #2: explain_parameters() - p-value 类型错误  
+- 位置: agent.py, explain_parameters() 循环中
+- 问题: row["p-value"] 可能是字符串 "<0.001"，导致 TypeError
+- 修复: 添加 _to_float() 安全转换，处理 < 和 > 前缀
+
+Bug #3: explain_parameters() - 参数分类逻辑错误
+- 位置: agent.py, explain_parameters() 第 419-449 行
+- 问题: 使用 rval 是否在 theory 中来分类，但结构模型中 predictor 也是 latent
+- 修复: 改用 row["op"] 字段: "=~" 是测量模型, "~" 是结构模型
+
+Bug #4: interactive_workflow() 集成 DataPreparator
+- 问题: 数据质量检查未在主流程执行
+- 修复: 在 Step 2 后添加缺失值、异常值、正态性检查
+
+此外请确保:
+1. 修复后运行 test_sem_workflow.py 验证所有测试通过
+2. 生成修复后的完整测试报告
+
+详细技术分析见当前目录的 SEM_ANALYZER_USER_TEST_REPORT.md

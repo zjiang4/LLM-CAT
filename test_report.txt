@@ -1,0 +1,118 @@
+[OK] All sem_workflow modules loaded successfully
+================================================================================
+SEM-WORKFLOW SKILL FUNCTIONALITY TEST REPORT
+模拟社会学研究者视角（无统计/编程背景）
+================================================================================
+
+================================================================================
+TEST 1: Data Loading and Exploration
+================================================================================
+[OK] Data loaded successfully
+  Rows: 250
+  Columns: 15
+  Missing cells: 28 (0.7%)
+
+[OK] Missing data analysis completed
+  Complete cases: 224 (89.6%)
+  Recommendation: Low missingness (<5%). Listwise deletion acceptable, or use FIML (default in semopy)....
+
+================================================================================
+TEST 2: Theory Validation
+================================================================================
+[OK] Theory validation completed
+  Valid: True
+  No issues found
+  Number of parameters: 23
+  Sample size: 250
+  N/parameters ratio: 10.9
+
+================================================================================
+TEST 3: Model Building
+================================================================================
+[OK] Model description built successfully
+
+Model syntax:
+----------------------------------------
+# Measurement model
+job_satisfaction =~ sat1 + sat2 + sat3 + sat4
+work_engagement =~ eng1 + eng2 + eng3 + eng4
+organizational_loyalty =~ loy1 + loy2 + loy3 + loy4
+
+# Structural model
+work_engagement ~ job_satisfaction
+organizational_loyalty ~ work_engagement
+
+# Factor correlations
+job_satisfaction ~~ work_engagement
+job_satisfaction ~~ organizational_loyalty
+work_engagement ~~ organizational_loyalty
+----------------------------------------
+
+Model syntax validation:
+  [OK] Measurement model
+  [OK] Latent variable 1
+  [OK] Latent variable 2
+  [OK] Latent variable 3
+  [OK] Structural paths
+
+================================================================================
+TEST 4: Model Fitting
+================================================================================
+Attempting to fit model...
+[OK] Model fitted successfully!
+  Optimizer: SLSQP
+  Objective: MLW
+  Results: Name of objective: MLW
+Optimization method: SLSQP
+Optimization successful.
+Optimization terminated s...
+  Parameter estimates shape: (32, 7)
+  Parameters with estimates: 32
+
+================================================================================
+TEST 5: Model Diagnostics
+================================================================================
+[OK] Fit indices calculated
+
+Fit indices:
+  Value: 49.0000
+
+[OK] Fit interpretation generated
+  Overall fit: Poor
+  Issues: 1
+    - SRMR indicates poor fit (>0.10)
+
+================================================================================
+TEST 6: Parameter Explanation
+================================================================================
+[OK] Parameter explanation generated
+
+Measurement model: 0 latent variables
+
+Structural model: 14 outcome variables
+Traceback (most recent call last):
+  File "C:\Users\zjian\autoresearch_knowledge_map\test_sem_workflow.py", line 342, in test_parameter_explanation
+    print(f"  {sig} {path['from']} → {path['to']}: β={path['estimate']:.3f}, {path['effect_size']} effect")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'gbk' codec can't encode character '\u2717' in position 2: illegal multibyte sequence
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\zjian\autoresearch_knowledge_map\test_sem_workflow.py", line 592, in main
+    passed = test_func()
+  File "C:\Users\zjian\autoresearch_knowledge_map\test_sem_workflow.py", line 351, in test_parameter_explanation
+    print(f"\u2717 Parameter explanation failed: {e}")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'gbk' codec can't encode character '\u2717' in position 0: illegal multibyte sequence
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\zjian\autoresearch_knowledge_map\test_sem_workflow.py", line 624, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\zjian\autoresearch_knowledge_map\test_sem_workflow.py", line 595, in main
+    print(f"\n\u2717 Test '{test_name}' crashed: {e}")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'gbk' codec can't encode character '\u2717' in position 2: illegal multibyte sequence

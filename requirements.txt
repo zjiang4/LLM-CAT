@@ -1,0 +1,51 @@
+# 医学教育知识图谱 - 依赖包
+
+# Core
+python>=3.10
+pyyaml>=6.0
+
+# PDF Processing
+PyMuPDF>=1.23.0
+pdfplumber>=0.10.0
+
+# LLM Integration
+anthropic>=0.18.0
+openai>=1.12.0
+
+# Graph Database
+neo4j>=5.15.0
+
+# Data Validation
+pydantic>=2.5.0
+jsonschema>=4.20.0
+
+# Async Processing
+asyncio>=3.4.3
+
+# Logging
+loguru>=0.7.2
+
+# Testing
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+
+# Development
+black>=23.12.0
+isort>=5.13.0
+mypy>=1.8.0
+
+# Optional: For advanced NLP
+spacy>=3.7.0
+en-core-web-lg==3.7.0
+
+# Optional: For embeddings
+sentence-transformers>=2.2.0
+
+# Optional: For visualization
+pyvis>=0.3.2
+networkx>=3.2.1
+
+# Optional: Agent Framework (choose one)
+langgraph>=0.0.15
+# or
+azure-ai-inference>=1.0.0b4

@@ -1,0 +1,46 @@
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
+
+# Test artifacts
+test_*.csv (except for test data that is part of the repo)
+*.parquet
+
+# Sensitive data (if any)
+.env
+secrets/
+credentials.json
+
+# Patch files (generated during development)
+*.patch
+
+# Project-specific: keep test data but exclude generated outputs
+test_outputs/
+results/

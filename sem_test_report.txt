@@ -1,0 +1,86 @@
+================================================================================
+STRUCTURAL EQUATION MODELING ANALYSIS REPORT
+================================================================================
+
+1. DATA SUMMARY
+--------------------------------------------------------------------------------
+Sample size: 250
+Variables: 15
+
+2. MODEL SPECIFICATION
+--------------------------------------------------------------------------------
+Measurement Model:
+  job_satisfaction =~ sat1 + sat2 + sat3 + sat4
+  work_engagement =~ eng1 + eng2 + eng3 + eng4
+  organizational_loyalty =~ loy1 + loy2 + loy3 + loy4
+
+Structural Model:
+  work_engagement ~ job_satisfaction
+  organizational_loyalty ~ work_engagement
+
+3. MODEL FIT
+--------------------------------------------------------------------------------
+Overall fit: Poor
+  Value: 49.0000
+
+Fit concerns:
+  - SRMR indicates poor fit (>0.10)
+
+4. PARAMETER ESTIMATES
+--------------------------------------------------------------------------------
+Measurement Model (Factor Loadings):
+
+  sat1:
+    sat1 ¡ú job_satisfaction: 1.0000 (SE=0.0000, z=0.00, p=0.0000)*
+
+  sat2:
+    sat2 ¡ú job_satisfaction: 0.9029 (SE=0.0303, z=29.80, p=0.0000)*
+
+  sat3:
+    sat3 ¡ú job_satisfaction: 0.9795 (SE=0.0267, z=36.65, p=0.0000)*
+
+  sat4:
+    sat4 ¡ú job_satisfaction: 1.0388 (SE=0.0266, z=39.05, p=0.0000)*
+
+  eng1:
+    eng1 ¡ú work_engagement: 1.0000 (SE=0.0000, z=0.00, p=0.0000)*
+
+  eng2:
+    eng2 ¡ú work_engagement: 1.0140 (SE=0.0288, z=35.17, p=0.0000)*
+
+  eng3:
+    eng3 ¡ú work_engagement: 0.9838 (SE=0.0298, z=33.01, p=0.0000)*
+
+  eng4:
+    eng4 ¡ú work_engagement: 1.0006 (SE=0.0283, z=35.37, p=0.0000)*
+
+  loy1:
+    loy1 ¡ú organizational_loyalty: 1.0000 (SE=0.0000, z=0.00, p=0.0000)*
+
+  loy2:
+    loy2 ¡ú organizational_loyalty: 0.9799 (SE=0.0252, z=38.81, p=0.0000)*
+
+  loy3:
+    loy3 ¡ú organizational_loyalty: 0.9570 (SE=0.0261, z=36.63, p=0.0000)*
+
+  loy4:
+    loy4 ¡ú organizational_loyalty: 0.9791 (SE=0.0262, z=37.37, p=0.0000)*
+
+  * p < 0.05
+
+Structural Model (Path Coefficients):
+  job_satisfaction ¡ú work_engagement: 1.5559 (SE=240619.1868, z=0.00, p=1.0000) [Large effect]
+  work_engagement ¡ú organizational_loyalty: -0.7435 (SE=853593.0830, z=-0.00, p=1.0000) [Large effect]
+
+  * p < 0.05
+
+5. CONCERNS
+--------------------------------------------------------------------------------
+  - Problematic loading >1.0: sat4 ¡ú job_satisfaction (1.039)
+  - Problematic loading >1.0: eng2 ¡ú work_engagement (1.014)
+  - Problematic loading >1.0: eng4 ¡ú work_engagement (1.001)
+
+6. RECOMMENDATIONS
+--------------------------------------------------------------------------------
+
+================================================================================

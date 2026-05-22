@@ -1,0 +1,16 @@
+社会学研究者测试场景 - SEM-Workflow Skill 功能评估
+
+作为没有统计编程背景的社会学研究者，我将测试 sem-analyzer skill 能否真正帮助我完成 SEM 分析。
+
+测试数据集：test_sem_data.csv
+- 样本量：250
+- 变量：12个观测指标 + 3个控制变量
+- 理论模型：job_satisfaction -> work_engagement -> organizational_loyalty
+
+测试场景：
+1. 数据探索和准备
+2. 模型构建和拟合
+3. 模型诊断和解释
+4. 结果报告生成
+
+期望：无需自己写代码，仅通过对话/LUI 完成完整分析
